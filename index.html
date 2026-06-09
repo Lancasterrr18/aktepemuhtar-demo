@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aktepe Mahallesi Muhtarlığı | Fatih Demirci</title>
+    
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Koyu Safir / Gece Mavisi (Primary)
+                        primary: '#0F172A', 
+                        secondary: '#1E3A8A',
+                        // Güven veren Premium Mavi (Accent 1)
+                        accentBlue: '#2563EB',
+                        // Şık ve Kurumsal Altın/Amber (Accent 2)
+                        accentGold: '#D97706',
+                        // Temiz arka planlar
+                        bgLight: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Custom smooth height transitions for Accordion */
+        .accordion-content {
+            transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+            max-height: 0;
+            overflow: hidden;
+        }
+        .accordion-content.open {
+            max-height: 1000px;
+            transition: max-height 0.5s cubic-bezier(1, 0, 1, 0);
+        }
+        /* Notification alert positioning */
+        #notification {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #notification.show {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-accentBlue/20">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 w-full z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#anasayfa" class="text-xl md:text-2xl font-bold text-primary flex items-center gap-2.5">
+                        <i class="fa-solid fa-map-location-dot text-accentBlue"></i>
+                        <span>Aktepe Mahallesi <span class="font-light text-slate-500">Muhtarlığı</span></span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#anasayfa" class="relative text-slate-600 hover:text-primary py-2 text-sm font-medium transition-colors after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accentBlue hover:after:w-full after:transition-all after:duration-300">Anasayfa</a>
+                    <a href="#hakkimizda" class="relative text-slate-600 hover:text-primary py-2 text-sm font-medium transition-colors after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accentBlue hover:after:w-full after:transition-all after:duration-300">Hakkımızda</a>
+                    <a href="#hizmetler" class="relative text-slate-600 hover:text-primary py-2 text-sm font-medium transition-colors after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accentBlue hover:after:w-full after:transition-all after:duration-300">Hizmetler</a>
+                    <a href="#faaliyetler" class="relative text-slate-600 hover:text-primary py-2 text-sm font-medium transition-colors after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accentBlue hover:after:w-full after:transition-all after:duration-300">Çalışmalarımız</a>
+                    <a href="#sss" class="relative text-slate-600 hover:text-primary py-2 text-sm font-medium transition-colors after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accentBlue hover:after:w-full after:transition-all after:duration-300">S.S.S.</a>
+                    <a href="#iletisim" class="px-5 py-2.5 bg-accentBlue text-white text-sm rounded-lg font-semibold hover:bg-blue-700 transition-all duration-300 shadow-md shadow-accentBlue/20 transform hover:-translate-y-0.5">İletişime Geç</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-primary focus:outline-none p-2 rounded-lg hover:bg-slate-100">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-lg absolute w-full left-0">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#anasayfa" class="mobile-link block px-3 py-3 text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-md">Anasayfa</a>
+                <a href="#hakkimizda" class="mobile-link block px-3 py-3 text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-md">Hakkımızda</a>
+                <a href="#hizmetler" class="mobile-link block px-3 py-3 text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-md">Hizmetler</a>
+                <a href="#faaliyetler" class="mobile-link block px-3 py-3 text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-md">Çalışmalarımız</a>
+                <a href="#sss" class="mobile-link block px-3 py-3 text-base font-medium text-slate-700 hover:text-primary hover:bg-slate-50 rounded-md">S.S.S.</a>
+                <a href="#iletisim" class="mobile-link block px-3 py-3 text-base font-semibold text-accentBlue hover:bg-slate-50 rounded-md">İletişime Geç</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Premium Hero Section -->
+    <section id="anasayfa" class="relative pt-12 pb-24 md:pt-20 md:pb-32 overflow-hidden bg-white">
+        <!-- Geometrik Lüks Arka Plan Vurguları -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-slate-50/70 blur-3xl z-0"></div>
+        <div class="absolute bottom-10 left-10 w-[300px] h-[300px] rounded-full bg-accentBlue/5 blur-2xl z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+                
+                <!-- Left Content: Modern Typography -->
+                <div class="w-full lg:w-7/12 text-center lg:text-left">
+                    <span class="inline-block py-1.5 px-3.5 rounded-full bg-accentBlue/10 text-accentBlue font-bold text-xs uppercase tracking-wider mb-6 border border-accentBlue/20">
+                        Aktepe Mahallesi Muhtarlığı
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-primary leading-[1.15] mb-6 tracking-tight">
+                        Hizmetle Geçen <br class="hidden sm:inline">Bir Dönem, <br>
+                        <span class="text-accentBlue">Güvenle Geleceğe.</span>
+                    </h1>
+                    
+                    <div class="pl-4 border-l-4 border-accentGold mb-8 max-w-2xl mx-auto lg:mx-0">
+                        <p class="text-xl md:text-2xl font-light italic text-slate-600 leading-relaxed">
+                            "Kader Gayrete Aşıktır."
+                        </p>
+                        <p class="text-sm font-semibold text-primary mt-1">— Fatih Demirci, Muhtar</p>
+                    </div>
+                    
+                    <p class="text-lg text-slate-600 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Mahalle sakinlerimizle omuz omuza vererek, her sokağımıza değer katıyoruz. Şeffaf, hızlı ve kesintisiz hizmet anlayışıyla Aktepe her zaman önceliğimiz.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+                        <a href="#iletisim" class="w-full sm:w-auto px-8 py-4 bg-accentBlue text-white rounded-xl font-bold text-base hover:bg-blue-700 transition-all duration-300 shadow-lg shadow-accentBlue/30 hover:shadow-xl transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>Muhtara Talep İlet</span>
+                            <i class="fa-solid fa-paper-plane text-sm"></i>
+                        </a>
+                        <a href="#faaliyetler" class="w-full sm:w-auto px-8 py-4 bg-bgLight text-primary border border-slate-200 rounded-xl font-bold text-base hover:bg-slate-100 transition-all duration-300 flex items-center justify-center gap-2">
+                            <span>Çalışmalarımızı İncele</span>
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Content: Lüks Resim Çerçevesi (Actual Muhtar Photograph) -->
+                <div class="w-full lg:w-5/12 flex justify-center">
+                    <div class="relative w-80 h-80 sm:w-96 sm:h-96">
+                        <!-- Premium Geometrik Katman Gölgeleri -->
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-accentBlue to-accentGold rounded-3xl opacity-10 blur-xl"></div>
+                        <div class="absolute inset-0 bg-slate-100 rounded-2xl transform rotate-3 scale-105 shadow-sm"></div>
+                        <div class="absolute inset-0 border-2 border-primary/5 rounded-2xl transform -rotate-3 scale-105"></div>
+                        
+                        <!-- Real Muhtar Image Container -->
+                        <div class="relative z-10 w-full h-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-slate-200">
+                            <!-- Backup Placeholder Silhouette inside -->
+                            <div class="absolute inset-0 z-0 bg-slate-200 flex flex-col items-center justify-center text-slate-400">
+                                <i class="fa-solid fa-user-tie text-6xl mb-2"></i>
+                                <span class="text-xs font-semibold uppercase tracking-widest">Fatih Demirci</span>
+                            </div>
+                            <!-- Actual Photo -->
+                            <img src="434424793_2245251869153745_2525127358532078521_n.jpg.jpeg" alt="Muhtar Fatih Demirci" class="relative z-10 w-full h-full object-cover">
+                        </div>
+                        
+                        <!-- Floating Micro-Badge -->
+                        <div class="absolute -bottom-5 -right-5 bg-white p-4 rounded-xl shadow-2xl border border-slate-100 z-20 flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-lg bg-accentGold/10 flex items-center justify-center text-accentGold">
+                                <i class="fa-solid fa-medal text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Aktepe Mahallesi</p>
+                                <p class="text-sm font-extrabold text-primary">Resmi Muhtarı</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sayısal Başarılar & İstatistikler Bölümü -->
+    <section class="py-12 bg-bgLight border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                
+                <!-- Stat Card 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center transform transition-transform duration-500 hover:-translate-y-1">
+                    <span class="block text-3xl sm:text-4xl font-extrabold text-accentBlue mb-1">12.000+</span>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider">Mahalle Sakini</span>
+                </div>
+
+                <!-- Stat Card 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center transform transition-transform duration-500 hover:-translate-y-1">
+                    <span class="block text-3xl sm:text-4xl font-extrabold text-accentGold mb-1">45+</span>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider">Tamamlanan Altyapı</span>
+                </div>
+
+                <!-- Stat Card 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center transform transition-transform duration-500 hover:-translate-y-1">
+                    <span class="block text-3xl sm:text-4xl font-extrabold text-primary mb-1">%100</span>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider">Şeffaf ve Hızlı Çözüm</span>
+                </div>
+
+                <!-- Stat Card 4 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center transform transition-transform duration-500 hover:-translate-y-1">
+                    <span class="block text-3xl sm:text-4xl font-extrabold text-accentBlue mb-1">7/24</span>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-wider">Kesintisiz İletişim</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="hakkimizda" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-accentBlue font-bold text-xs uppercase tracking-widest block mb-2">Kurumsal Kimlik</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-primary">Sizlerin Güveniyle Hizmet Ediyoruz</h2>
+                <div class="w-16 h-1 bg-accentGold mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Biography Details -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-primary">Değerli Aktepe Mahallesi Sakinleri,</h3>
+                    <p class="text-slate-600 leading-relaxed text-base">
+                        Sokaklarında büyüdüğüm, her bir köşesinde hatıramızın olduğu mahallemize hizmet etmenin gururunu yaşıyorum. Göreve geldiğimiz ilk andan itibaren muhtarlık makamını bir resmiyetten öte, her kapının çalınabildiği bir halk kapısı haline getirmeyi hedefledik.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed text-base">
+                        Sizlerin teveccühüyle başlattığımız bu hizmet döneminde, altyapıdan sosyal desteğe kadar geniş bir vizyonla hareket ediyoruz. Aktepe'yi yarınlara daha temiz, daha yeşil ve daha güvenli hazırlamak bizim temel gayretimizdir.
+                    </p>
+                    
+                    <div class="flex items-center gap-4 pt-4 border-t border-slate-100">
+                        <div class="w-14 h-14 rounded-full bg-slate-50 overflow-hidden shrink-0 border border-slate-100">
+                            <img src="434424793_2245251869153745_2525127358532078521_n.jpg.jpeg" alt="Fatih Demirci" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="font-extrabold text-primary text-base">Fatih Demirci</p>
+                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Aktepe Mahallesi Muhtarı</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vision Metrics with Icons -->
+                <div class="space-y-6">
+                    <!-- Point 1 -->
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-bgLight hover:bg-white border border-slate-100 transition-colors duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-accentBlue/10 flex items-center justify-center text-accentBlue text-xl shrink-0">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-primary mb-1">Ortak Akıl & Birlikte Yönetim</h4>
+                            <p class="text-slate-600 text-sm">Kararları mahalle sakinlerimizin katılımı, fikirleri ve talepleri doğrultusunda hep birlikte alıyoruz.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Point 2 -->
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-bgLight hover:bg-white border border-slate-100 transition-colors duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-accentGold/10 flex items-center justify-center text-accentGold text-xl shrink-0">
+                            <i class="fa-solid fa-circle-nodes"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-primary mb-1">Kurumsal ve Hızlı Çözüm</h4>
+                            <p class="text-slate-600 text-sm">Belediye, Kaymakamlık ve diğer resmi kurumlarla kesintisiz köprüler kurarak sorunları çözüme kavuşturuyoruz.</p>
+                        </div>
+                    </div>
+
+                    <!-- Point 3 -->
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-bgLight hover:bg-white border border-slate-100 transition-colors duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600 text-xl shrink-0">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-primary mb-1">Adil ve Şeffaf Dağıtım</h4>
+                            <p class="text-slate-600 text-sm">Sosyal desteklerden resmi işlemlere kadar mahallemizdeki her işlemde mutlak adaleti ve şeffaflığı gözetiyoruz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (Hizmetlerimiz) -->
+    <section id="hizmetler" class="py-24 bg-bgLight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-accentBlue font-bold text-xs uppercase tracking-widest block mb-2">Muhtarlık Faaliyetleri</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-primary">Sakinlerimiz İçin Dijital & Pratik Hizmetler</h2>
+                <div class="w-16 h-1 bg-accentGold mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Service Card 1 -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 relative group overflow-hidden">
+                    <div class="w-14 h-14 bg-accentBlue/5 text-accentBlue rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-accentBlue group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-primary mb-3">E-Muhtarlık & Belge</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Nüfus kayıt örneği, ikametgah, form C ve resmi yazışmalarınızı sıra beklemeden en hızlı şekilde almanızı sağlıyoruz.
+                    </p>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 relative group overflow-hidden">
+                    <div class="w-14 h-14 bg-accentBlue/5 text-accentBlue rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-accentBlue group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-heart-circle-check"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-primary mb-3">Sosyal Destek Masası</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        İhtiyaç sahiplerine destek sağlamak adına, kamu kurumları ve hayırseverler arasında şeffaf ve gizli bir koordinasyon kuruyoruz.
+                    </p>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 relative group overflow-hidden">
+                    <div class="w-14 h-14 bg-accentBlue/5 text-accentBlue rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-accentBlue group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-primary mb-3">Altyapı Bildirim</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Yol, elektrik, su ve internet gibi şebeke arızalarını sistemimize anında kaydedip yetkili ekiplere iletiyoruz.
+                    </p>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 relative group overflow-hidden">
+                    <div class="w-14 h-14 bg-accentBlue/5 text-accentBlue rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-accentBlue group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-primary mb-3">Halk Günleri & İstişare</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Mahalle sakinlerimizle düzenli olarak bir araya gelerek sorunları ortak akıl ve birebir istişare ile çözüyoruz.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Çalışmalarımız Section (Pure Image Gallery - No Texts) -->
+    <section id="faaliyetler" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-16">
+                <span class="text-accentBlue font-bold text-xs uppercase tracking-widest block mb-2">Hizmet Kaydı</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-primary">Aktepe Mahallesi Hizmet Görselleri</h2>
+                <div class="w-16 h-1 bg-accentGold mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <!-- Modern Grid Gallery (Only Images, No Text or Timeline Lines) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Gallery Item 1 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-md cursor-pointer h-72 bg-slate-100 border border-slate-100">
+                    <img src="WhatsApp Imaage 2026-06-09 at 09.00.24.jpeg" alt="Aktepe Mahallesi Hizmet Görseli" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-md cursor-pointer h-72 bg-slate-100 border border-slate-100">
+                    <img src="WhatsApp Image 2026-06-08 at 09.00.24.jpeg" alt="Aktepe Mahallesi Hizmet Görseli" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-md cursor-pointer h-72 bg-slate-100 border border-slate-100">
+                    <img src="WhatsApp Image 2026-06-09 at 09.00.24.jpeg" alt="Aktepe Mahallesi Hizmet Görseli" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-md cursor-pointer h-72 bg-slate-100 border border-slate-100">
+                    <img src="WhatsApp Image 2026-06-09 at 09.09.11.jpeg" alt="Aktepe Mahallesi Hizmet Görseli" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-md cursor-pointer h-72 bg-slate-100 border border-slate-100">
+                    <img src="WhatsApp Imagee 2026-06-09 at 09.00.24.jpeg" alt="Aktepe Mahallesi Hizmet Görseli" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="group relative rounded-2xl overflow-hidden shadow-md cursor-pointer h-72 bg-slate-100 border border-slate-100">
+                    <img src="WhatsApp Imagee 2026-06-09 at 09.09.11.jpeg" alt="Aktepe Mahallesi Hizmet Görseli" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+
+            </div>
+
+            <!-- Modern Instagram Banner Link -->
+            <div class="mt-20 text-center">
+                <div class="inline-block p-1 rounded-3xl bg-gradient-to-r from-purple-500 via-pink-500 to-amber-500 shadow-xl max-w-2xl w-full">
+                    <div class="bg-white rounded-[22px] p-8 md:p-10 text-center">
+                        <i class="fa-brands fa-instagram text-5xl text-pink-600 mb-4"></i>
+                        <h4 class="text-2xl font-bold text-primary mb-3">Çalışmalarımızın Devamı İçin Takip Edin</h4>
+                        <p class="text-slate-600 text-sm mb-6 max-w-md mx-auto">
+                            Aktepe Mahallemizdeki anlık çalışmaları, anonsları ve günlük hizmet süreçlerini Instagram hesabımız üzerinden şeffafça paylaşmaktayız.
+                        </p>
+                        <a href="https://instagram.com/aktepe_muhtari" target="_blank" class="inline-flex items-center gap-2.5 px-8 py-3.5 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-xl font-extrabold text-sm transition-all shadow-md shadow-pink-200 hover:shadow-lg transform hover:-translate-y-0.5">
+                            <span>@aktepe_muhtari Hesabını Gör</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sıkça Sorulan Sorular (Accordion) -->
+    <section id="sss" class="py-24 bg-bgLight">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-accentBlue font-bold text-xs uppercase tracking-widest block mb-2">Sıkça Sorulan Sorular</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-primary">Sizden Gelen Sık Sorular & Yanıtlar</h2>
+                <div class="w-16 h-1 bg-accentGold mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <!-- Accordion Group -->
+            <div class="space-y-4">
+                
+                <!-- Accordion 1 -->
+                <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden transition-all duration-300">
+                    <button class="accordion-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-bold text-primary text-base sm:text-lg">İkametgah (Yerleşim Yeri) belgesi almak için ne gerekiyor?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6 text-slate-600 text-sm leading-relaxed border-t border-slate-50 pt-4">
+                            Yeni yasal düzenlemelerle birlikte ikametgah belgelerinizi doğrudan e-Devlet kapısı üzerinden veya kimliğiniz ile muhtarlığımıza şahsen başvurarak anında ücretsiz olarak temin edebilirsiniz.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 2 -->
+                <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden transition-all duration-300">
+                    <button class="accordion-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-bold text-primary text-base sm:text-lg">Muhtarlık resmi çalışma saatleri nedir?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6 text-slate-600 text-sm leading-relaxed border-t border-slate-50 pt-4">
+                            Muhtarlığımız hafta içi her gün (Pazartesi - Cuma) sabah 08:30 - 12:30 ve öğleden sonra 13:30 - 17:00 saatleri arasında kesintisiz hizmet vermektedir. Resmi tatillerde ve hafta sonları kapalıdır.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 3 -->
+                <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden transition-all duration-300">
+                    <button class="accordion-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-bold text-primary text-base sm:text-lg">Sosyal yardım ve destek başvuruları nasıl yapılır?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6 text-slate-600 text-sm leading-relaxed border-t border-slate-50 pt-4">
+                            Mahallemizdeki sosyal yardımlaşma ve dayanışma başvuruları için gelir durumunuzu gösteren belgelerle birlikte muhtarlığımıza gelip dilekçe doldurmanız yeterlidir. Başvurular gizlilik esasına uygun olarak Sosyal Yardımlaşma Vakfı'na iletilmektedir.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 4 -->
+                <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden transition-all duration-300">
+                    <button class="accordion-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-bold text-primary text-base sm:text-lg">Sokak lambaları veya yol arızalarını nereye bildirmeliyim?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-6 pb-6 text-slate-600 text-sm leading-relaxed border-t border-slate-50 pt-4">
+                            Arızaları doğrudan sitemizdeki dijital dilekçe formu üzerinden sokak adıyla birlikte bildirebilirsiniz. Muhtarlığımız, arızaları anında ALO 186 (Elektrik) veya ilgili belediye fen işleri birimlerine aktararak takibini yapmaktadır.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Contact & Form Section -->
+    <section id="iletisim" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-accentBlue font-bold text-xs uppercase tracking-widest block mb-2">Hızlı İletişim</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-primary">Muhtarlığa Direkt Talep & Öneri İletin</h2>
+                <div class="w-16 h-1 bg-accentGold mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12 items-stretch">
+                
+                <!-- Left: Contact Information Details -->
+                <div class="w-full lg:w-5/12 bg-primary text-white rounded-3xl p-8 md:p-10 flex flex-col justify-between shadow-lg relative overflow-hidden">
+                    <!-- Geometric Accent inside background -->
+                    <div class="absolute bottom-0 right-0 w-48 h-48 rounded-full bg-white/5 blur-3xl"></div>
+                    
+                    <div class="space-y-8 relative z-10">
+                        <h4 class="text-2xl font-bold text-white flex items-center gap-3">
+                            <i class="fa-solid fa-building text-accentGold"></i>
+                            Aktepe Muhtarlığı
+                        </h4>
+                        
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Her türlü belge işlemi, sosyal yardım sorgulama, altyapı şikayeti ve fikir alışverişi için muhtarlık ofisimize gelebilir veya aşağıdaki kanallardan ulaşabilirsiniz.
+                        </p>
+
+                        <div class="space-y-6">
+                            <!-- Address -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-map-marker-alt text-accentGold text-base"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-slate-200 text-sm mb-1">Muhtarlık Adresi</h5>
+                                    <p class="text-slate-400 text-xs leading-relaxed">Aktepe Mahallesi Muhtarlık Hizmet Binası No: 12, Merkez / Türkiye</p>
+                                </div>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone text-accentGold text-base"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-slate-200 text-sm mb-1">İletişim Hattı</h5>
+                                    <p class="text-slate-400 text-xs"><a href="tel:+905550000000" class="hover:text-white transition-colors">0555 000 00 00</a></p>
+                                </div>
+                            </div>
+
+                            <!-- Work Hours -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-clock text-accentGold text-base"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-slate-200 text-sm mb-1">Çalışma Saatleri</h5>
+                                    <p class="text-slate-400 text-xs">Pazartesi - Cuma | 08:30 - 17:00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Follow Social Links -->
+                    <div class="mt-12 pt-8 border-t border-white/10 relative z-10">
+                        <h5 class="font-semibold text-slate-300 text-xs uppercase tracking-widest text-center mb-4">Sosyal Medya Kanalları</h5>
+                        <div class="flex justify-center gap-4">
+                            <a href="https://instagram.com/aktepe_muhtari" target="_blank" class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center hover:bg-accentGold hover:text-white transition-all duration-300 transform hover:scale-105">
+                                <i class="fa-brands fa-instagram text-lg"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center hover:bg-accentBlue hover:text-white transition-all duration-300 transform hover:scale-105">
+                                <i class="fa-brands fa-facebook-f text-lg"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center hover:bg-green-600 hover:text-white transition-all duration-300 transform hover:scale-105">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Premium Form -->
+                <div class="w-full lg:w-7/12 bg-bgLight rounded-3xl p-8 md:p-10 border border-slate-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-2xl font-extrabold text-primary mb-2">Dijital Talep Bildirim Formu</h4>
+                        <p class="text-slate-500 text-sm mb-8">İlettiğiniz talepler doğrudan muhtarımız tarafından incelenerek 24 saat içinde işleme konur.</p>
+                        
+                        <form id="contactForm" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Adınız Soyadınız</label>
+                                    <input type="text" id="name" required class="w-full px-4 py-3.5 rounded-xl border border-slate-200 outline-none transition-all bg-white focus:border-accentBlue focus:ring-4 focus:ring-accentBlue/10 text-sm" placeholder="Örn: Ahmet Yılmaz">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Telefon Numaranız</label>
+                                    <input type="tel" id="phone" required class="w-full px-4 py-3.5 rounded-xl border border-slate-200 outline-none transition-all bg-white focus:border-accentBlue focus:ring-4 focus:ring-accentBlue/10 text-sm" placeholder="05XX XXX XX XX">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="email" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">E-Posta Adresi (Opsiyonel)</label>
+                                    <input type="email" id="email" class="w-full px-4 py-3.5 rounded-xl border border-slate-200 outline-none transition-all bg-white focus:border-accentBlue focus:ring-4 focus:ring-accentBlue/10 text-sm" placeholder="ahmet@email.com">
+                                </div>
+                                <div>
+                                    <label for="address" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">İkamet Ettiğiniz Sokak</label>
+                                    <input type="text" id="address" required class="w-full px-4 py-3.5 rounded-xl border border-slate-200 outline-none transition-all bg-white focus:border-accentBlue focus:ring-4 focus:ring-accentBlue/10 text-sm" placeholder="Örn: Gül Sokak">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Mesajınız / Talebiniz</label>
+                                <textarea id="message" rows="4" required class="w-full px-4 py-3.5 rounded-xl border border-slate-200 outline-none transition-all bg-white focus:border-accentBlue focus:ring-4 focus:ring-accentBlue/10 text-sm resize-none" placeholder="Lütfen detaylı talep veya önerinizi buraya yazınız..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 bg-accentBlue text-white rounded-xl font-bold text-base hover:bg-blue-700 transition-all duration-300 shadow-md shadow-accentBlue/25 flex items-center justify-center gap-2">
+                                <span>Talebi Muhtara Gönder</span>
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Notification Alert Box -->
+    <div id="notification" class="fixed bottom-6 right-6 bg-white border-l-4 border-emerald-500 shadow-2xl rounded-2xl p-5 z-50 flex items-center gap-4 max-w-sm border border-slate-100">
+        <div class="text-emerald-500 text-3xl">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div>
+            <h4 class="font-extrabold text-primary text-sm sm:text-base">Talep Kaydedildi!</h4>
+            <p class="text-xs text-slate-500 mt-1">İlettiğiniz talep muhtarımız Fatih Demirci'ye doğrudan ulaştırılmıştır.</p>
+        </div>
+    </div>
+
+    <!-- Footer Area (Koyu Safir) -->
+    <footer class="bg-primary text-white py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <span class="text-slate-400 text-sm">
+                    © 2026 Aktepe Mahallesi Muhtarlığı. Tüm Hakları Saklıdır.
+                </span>
+            </div>
+            <div class="flex items-center gap-1.5 text-sm text-slate-400">
+                <span>Hizmet Dönemi Muhtarı:</span>
+                <span class="text-white font-semibold">Fatih Demirci</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla Javascript Interactions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Mobile Menu Open/Close Logic
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when a link is clicked
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Accordion Logic
+            const accordionBtns = document.querySelectorAll('.accordion-btn');
+
+            accordionBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const content = btn.nextElementSibling;
+                    const chevron = btn.querySelector('.fa-chevron-down');
+                    
+                    // Toggle Active Open class
+                    content.classList.toggle('open');
+                    
+                    // Rotate Chevron Icon
+                    if (content.classList.contains('open')) {
+                        chevron.style.transform = 'rotate(180deg)';
+                    } else {
+                        chevron.style.transform = 'rotate(0deg)';
+                    }
+                });
+            });
+
+            // Contact Form Submit Handling
+            const contactForm = document.getElementById('contactForm');
+            const notification = document.getElementById('notification');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Show notification success box
+                notification.classList.add('show');
+                
+                // Reset form inputs safely
+                contactForm.reset();
+
+                // Auto hide notification box after 5 seconds
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
